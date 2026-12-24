@@ -246,3 +246,132 @@ html .sh::after,html .ctl h2::after{content:"";display:block;width:54px;height:7
 .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:22px}
 .stats div{padding:12px 6px;text-align:center;border-radius:18px;background:var(--g);border:1px solid var(--gb);box-shadow:var(--sh);font-size:12px;color:var(--mu)}
 .stats b{display:block;font-size:20px;color:var(--ac)}
+/*
+ * ZETSTORE — Product Slider Mobile Fix
+ * Tambahkan file ini SETELAH stylesheet utama.
+ * Fokus: merapikan paket pada slide produk di mobile tanpa mengubah identitas visual.
+ */
+
+/* Product slide layout */
+.show {
+  width: 100%;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.sl {
+  box-sizing: border-box;
+  min-width: 0;
+}
+
+.sl .chips {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  max-width: 100%;
+}
+
+.sl .chips span {
+  flex: 0 1 auto;
+  width: auto;
+  max-width: 100%;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+/* Mobile: keep product details readable and avoid narrow vertical columns */
+@media (max-width: 700px) {
+  .show {
+    max-width: 100%;
+  }
+
+  .sl {
+    min-height: 0;
+    padding: 22px 20px 76px;
+    gap: 14px;
+  }
+
+  .sl .chips {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: stretch;
+    gap: 8px;
+  }
+
+  .sl .chips span {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 0;
+    min-height: 42px;
+    padding: 8px 10px;
+    text-align: center;
+    line-height: 1.35;
+    border-radius: 999px;
+  }
+
+  .sl .chips span:only-child {
+    grid-column: 1 / -1;
+  }
+
+  .sl .nm {
+    overflow-wrap: anywhere;
+  }
+}
+
+@media (max-width: 380px) {
+  .sl {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+
+  .sl .chips {
+    gap: 7px;
+  }
+
+  .sl .chips span {
+    padding: 7px 8px;
+    font-size: 10px;
+  }
+}
+
+/*
+ * Lightweight motion:
+ * keep the existing look, but avoid expensive transitions on touch devices.
+ */
+@media (hover: none) and (pointer: coarse) {
+  .card,
+  .cgi,
+  .mini,
+  .qi,
+  .btn,
+  .nav button {
+    transition: none !important;
+  }
+
+  .card:hover,
+  .cgi:hover,
+  .mini:hover,
+  .qi:hover,
+  .btn:hover,
+  .nav button:hover {
+    transform: none !important;
+    filter: none !important;
+  }
+
+  .card:hover .ph img {
+    transform: none !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
